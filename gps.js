@@ -1,4 +1,4 @@
-// GPS toggle only. The OUT dialog is handled by Bootstrap (data-bs-toggle="modal").
+// GPS toggle on gps.html. Shows the "More Info" (Departure) card only while GPS is ON.
 (function () {
     var banner     = document.getElementById('gps-banner');
     var bannerText = document.getElementById('gps-banner-text');

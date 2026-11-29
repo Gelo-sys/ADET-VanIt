@@ -24,21 +24,8 @@
                 <h1 class="header-title">Live Van Map</h1>
             </div>
 
-            <!-- Menu (same on every admin page). Button picture: images/nav-menu-btn.png -->
-            <div class="dropdown menu-dropdown">
-                <button class="menu-btn" type="button" data-bs-toggle="dropdown"
-                        aria-expanded="false" aria-label="Open menu">
-                    <img src="images/nav-menu-btn.png" alt="" class="menu-icon">
-                </button>
-
-                <ul class="dropdown-menu dropdown-menu-end menu-panel">
-                    <li><a class="menu-item" href="create-account.html"><i class="bi bi-person-circle"></i>Create Account</a></li>
-                    <li><a class="menu-item" href="register-van.html"><i class="bi bi-truck-front-fill"></i>Register a Van</a></li>
-                    <li><a class="menu-item" href="registered-vans.html"><i class="bi bi-card-list"></i>View Registered Vans</a></li>
-                    <li><a class="menu-item" href="live-map.html" aria-current="page"><i class="bi bi-geo-alt-fill"></i>Open Live Van Map</a></li>
-                    <li><a class="menu-item" href="export-history.html"><i class="bi bi-box-arrow-up-right"></i>Export IN/OUT History</a></li>
-                </ul>
-            </div>
+            <!-- Menu: built by admin-menu.js -->
+            <div class="dropdown menu-dropdown" data-admin-menu></div>
         </header>
 
         <!-- Main content -->
@@ -62,10 +49,11 @@
                         </div>
                         <span class="pill pill-in">IN</span>
                     </div>
+                    <!-- Placeholder row (from Figma) until real van data is connected -->
                     <div class="van-row">
                         <div>
-                            <p class="van-plate">XYZ 5678</p>
-                            <p class="van-info">San Pablo | Last update: 5 sec ago</p>
+                            <p class="van-plate">Route destination</p>
+                            <p class="van-info">From driver-selected route</p>
                         </div>
                         <span class="pill pill-out">OUT</span>
                     </div>
@@ -79,5 +67,6 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="admin-menu.js"></script>
 </body>
 </html>

@@ -17,6 +17,8 @@
     --yellow: #f5b700;
     --cream: #faf8f2;
     --muted: #5f6b7a;
+    --text-dark: #1a1f2b;   /* plate numbers, card titles */
+    --text-soft: #3d4754;   /* stat labels, date inputs */
     --line: #e5e7eb;        /* thin dividers between list rows */
     --field-border: #d9e0ea;
     --toggle-bg: #e9eef5;   /* Role/Route toggle and map background tone */
@@ -25,6 +27,9 @@
     --orange: #e65100;
     --orange-bg: #fff3e0;
     --orange-soft: #ffe3d3; /* "Confirm OUT" and "GPS OFF" fill */
+    --blue: #1565c0;        /* "Arrived" on the dashboard */
+    --blue-bg: #e3f2fd;
+    --slate-bg: #e5e9f0;    /* "Trip ended" on the dashboard */
 }
 
 
@@ -67,6 +72,7 @@ body {
 
 .header-title {
     margin: 0;
+    color: #fff;                      /* don't let a Bootstrap theme recolor headings */
     font-weight: 800;
 }
 
@@ -108,9 +114,9 @@ body {
 }
 
 
-/* ---------- Menu panel (Figma "2 Menu") ----------
+/* ---------- Menu panel (Figma "2 Menu", built by admin-menu.js) ----------
    Cream card, navy outline, yellow band + navy line on top,
-   then five white link buttons. */
+   then six white link buttons. */
 .menu-panel {
     width: 15rem;
     min-width: 0;                     /* cancels Bootstrap's 10rem minimum */
@@ -207,6 +213,11 @@ body {
     padding-bottom: 0.4rem;
 }
 
+/* A white card with a thin grey outline (chart, date filter, history records) */
+.card-outlined {
+    border: 1px solid var(--line);
+}
+
 /* ---------- Van list (rows inside a card) ---------- */
 .van-row {
     display: flex;
@@ -223,7 +234,7 @@ body {
 .van-plate {
     margin: 0;
     font-weight: 700;
-    color: #1a1f2b;
+    color: var(--text-dark);
 }
 
 .van-info {
@@ -265,8 +276,20 @@ body {
 }
 
 .pill-arrived {
-    background-color: #eceff1;
-    color: #546e7a;
+    background-color: var(--blue-bg);
+    color: var(--blue);
+}
+
+.pill-ended {
+    background-color: var(--slate-bg);
+    color: var(--navy);
+}
+
+/* Smaller pill with a time in it ("IN 5:00 AM") on Report History */
+.pill-time {
+    min-width: 6rem;
+    padding: 0.25rem 0.625rem;
+    font-size: 0.6875rem;
 }
 
 
@@ -347,7 +370,33 @@ body {
     box-shadow: none;
 }
 
-/* Two-choice toggle (Driver / Operator, Lipa / San Pablo).
+/* "Remember me" checkbox on the login pages (Bootstrap .form-check, recolored) */
+.remember-check {
+    margin-top: -0.5rem;              /* sits close under the password field, like Figma */
+    margin-bottom: 0;
+}
+
+.remember-check .form-check-input {
+    border-color: #8c99a8;
+    border-radius: 3px;
+}
+
+.remember-check .form-check-input:checked {
+    background-color: var(--navy);
+    border-color: var(--navy);
+}
+
+.remember-check .form-check-input:focus {
+    border-color: var(--navy);
+    box-shadow: 0 0 0 0.2rem rgba(11, 37, 69, 0.15);
+}
+
+.remember-check .form-check-label {
+    color: #404d5c;
+    font-size: 0.75rem;
+}
+
+/* Two-choice toggle (Driver / Admin, Lipa / San Pablo).
    Each pair of radio buttons needs the same name="", and every
    id must match its label's for="". */
 .role-toggle {
@@ -391,6 +440,267 @@ body {
     max-width: 24rem;
     height: auto;
 }
+
+
+/* ---------- Dashboard: stat cards (admin.html) ----------
+   Each card sets --accent; the left stripe and the number use it. */
+.stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.stat-card {
+    position: relative;
+    overflow: hidden;                 /* keeps the stripe inside the rounded corners */
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+}
+
+.stat-card::before {                  /* the colored stripe on the left */
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 5px;
+    background-color: var(--accent);
+}
+
+.stat-label {
+    margin: 0;
+    color: var(--text-soft);
+    font-size: 0.75rem;
+}
+
+.stat-value {
+    margin: 0;
+    color: var(--accent);
+    font-size: 1.875rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.stat-arrived { --accent: var(--blue);   background-color: var(--blue-bg); }
+.stat-in      { --accent: var(--green);  background-color: var(--green-bg); }
+.stat-out     { --accent: var(--orange); background-color: var(--orange-bg); }
+.stat-ended   { --accent: var(--navy);   background-color: var(--slate-bg); }
+
+
+/* ---------- Dashboard: "Fleet status today" bar chart ----------
+   Bars are drawn by the script in admin.html. --bar-max is the
+   height of the tallest bar. */
+.chart-title {
+    margin: 0;
+    color: var(--text-dark);
+    font-size: 0.9375rem;
+    font-weight: 700;
+}
+
+.chart {
+    --bar-max: 3.5rem;
+}
+
+.chart-plot,
+.chart-labels {
+    display: flex;
+    justify-content: space-around;
+}
+
+.chart-plot {
+    align-items: flex-end;
+    height: calc(var(--bar-max) + 1.5rem);   /* room for the number above the bar */
+    border-bottom: 1px solid var(--line);
+}
+
+.chart-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 2.75rem;
+}
+
+.chart-value {
+    margin-bottom: 0.25rem;
+    color: var(--accent);
+    font-size: 0.8125rem;
+    font-weight: 700;
+}
+
+.chart-bar {
+    width: 100%;
+    min-height: 3px;                  /* a 0 still shows a thin line, like Figma */
+    background-color: var(--accent);
+}
+
+.chart-labels span {
+    width: 2.75rem;
+    padding-top: 0.4rem;
+    color: var(--muted);
+    font-size: 0.6875rem;
+    text-align: center;
+}
+
+.chart-col.stat-arrived,
+.chart-col.stat-in,
+.chart-col.stat-out,
+.chart-col.stat-ended {
+    background-color: transparent;    /* reuse only the --accent color */
+}
+
+
+/* ---------- Report History: date filter and day groups ---------- */
+.date-filter {
+    flex-direction: row;              /* .card-vanit stacks; this one sits in a line */
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+}
+
+.date-filter-label {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.date-input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.25rem 0.4rem;
+    border: 1px solid var(--field-border);
+    border-radius: 0.5rem;
+    color: var(--text-soft);
+    font-size: 0.6875rem;
+}
+
+.date-input:focus {
+    border-color: var(--navy);
+    outline: none;
+}
+
+.date-filter-to {
+    color: var(--muted);
+    font-size: 0.6875rem;
+}
+
+/* One date heading + its card of records */
+.history-day {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.history-date {
+    margin: 0;
+    color: var(--text-dark);
+    font-size: 0.9375rem;
+    font-weight: 700;
+}
+
+/* IN chip on top, OUT chip under it */
+.time-chips {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.3rem;
+}
+
+
+/* ---------- Driver dashboard: 3 small stat tiles ---------- */
+.mini-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.375rem;
+}
+
+.mini-stat {
+    padding: 0.5rem 0.6rem 0.75rem;
+    background-color: #fff;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+}
+
+.mini-stat-label {
+    margin: 0 0 0.75rem;
+    color: var(--muted);
+    font-size: 0.625rem;
+}
+
+.mini-stat-value {
+    margin: 0;
+    color: var(--text-dark);
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+
+/* ---------- Driver dashboard: one trip (IN -> OUT timeline) ----------
+   Green dot, grey line, orange dot on the left; times; then duration + badge. */
+.trip-row {
+    justify-content: flex-start;
+}
+
+.trip-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    align-self: stretch;
+    padding: 0.35rem 0;
+}
+
+.trip-line::before,                   /* green IN dot */
+.trip-line::after {                   /* orange OUT dot */
+    content: "";
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    background-color: var(--green);
+}
+
+.trip-line::after {
+    background-color: var(--orange);
+}
+
+.trip-line span {                     /* the grey connector between the dots */
+    flex: 1;
+    width: 2px;
+    background-color: #cbd5e1;
+}
+
+.trip-times {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    min-width: 7.5rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.trip-in  { color: var(--green); }
+.trip-out { color: var(--orange); }
+
+.trip-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.trip-duration {
+    color: var(--text-dark);
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.pill-completed {
+    min-width: 0;
+    background-color: var(--slate-bg);
+    color: var(--navy);
+    font-size: 0.6875rem;
+}
+
 
 
 /* ---------- Map placeholder (live-map.html) ----------
@@ -437,6 +747,11 @@ body {
 
 .map-dot-in  { background-color: var(--green); }
 .map-dot-out { background-color: var(--orange); }
+
+/* Taller map on the driver's "My Live Van Map" (475px in Figma) */
+.map-tall {
+    height: 29.7rem;
+}
 
 
 /* ---------- Passenger counter:  [ - ]   7   [ + ] ---------- */
@@ -525,6 +840,8 @@ section>.section-label {
     font-size: 0.8125rem;
 }
 
+/* Passenger meter ("7/16 passengers" + small bar). Used on the
+   commuter page and on Boarding Vans. */
 .van-meter {
     flex-shrink: 0;
     width: 7rem;
@@ -532,7 +849,7 @@ section>.section-label {
 
 .van-meter-text {
     margin-bottom: 0.25rem;
-    color: #1a1f2b;
+    color: var(--text-dark);
     font-size: 0.8125rem;
     font-weight: 700;
     text-align: right;
@@ -748,6 +1065,11 @@ section>.section-label {
         font-size: 0.875rem;
     }
 
+    .pill-time {
+        min-width: 8rem;
+        font-size: 0.875rem;
+    }
+
     .btn-vanit-primary,
     .btn-vanit-outline,
     .btn-vanit-out {
@@ -766,6 +1088,8 @@ section>.section-label {
         font-size: 1.125rem;
     }
 
+    .remember-check .form-check-label { font-size: 1rem; }
+
     .role-option {
         padding: 0.75rem 0;
         font-size: 1.125rem;
@@ -775,7 +1099,53 @@ section>.section-label {
     .tagline { margin-bottom: 3rem; }
     .logo  { max-width: 40rem; }
 
+    /* Dashboard: four stat cards in one row */
+    .stat-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+    }
+
+    .stat-card  { padding: 1.25rem 1.5rem; }
+    .stat-label { font-size: 1rem; }
+    .stat-value { font-size: 2.5rem; }
+
+    .chart-title { font-size: 1.25rem; }
+    .chart { --bar-max: 7rem; }
+    .chart-col,
+    .chart-labels span { width: 5rem; }
+    .chart-value { font-size: 1.125rem; }
+    .chart-labels span { font-size: 0.9375rem; }
+
+    /* Report History */
+    .date-filter {
+        gap: 1rem;
+        padding: 1rem 1.5rem;
+    }
+
+    .date-filter-label { font-size: 1rem; }
+
+    .date-input {
+        flex: 0 1 14rem;
+        padding: 0.5rem 0.75rem;
+        font-size: 1rem;
+    }
+
+    .date-filter-to { font-size: 1rem; }
+    .history-date   { font-size: 1.25rem; }
+
     .map-box { height: 26rem; }
+    .map-tall { height: 34rem; }
+
+    /* Driver dashboard */
+    .mini-stats { gap: 1.5rem; }
+    .mini-stat { padding: 1.25rem 1.5rem; }
+    .mini-stat-label { font-size: 1rem; }
+    .mini-stat-value { font-size: 2rem; }
+    .trip-times { min-width: 11rem; font-size: 1.125rem; }
+    .trip-duration { font-size: 1.125rem; }
+    .pill-completed { font-size: 0.875rem; }
+
+    .tab-link { font-size: 1rem; }
 
     .counter-btn {
         width: 4.5rem;
