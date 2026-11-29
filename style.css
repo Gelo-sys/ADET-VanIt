@@ -715,6 +715,15 @@ body {
     border-radius: 0.75rem;
 }
 
+/* Real Google map (same size as the placeholder it replaces) */
+.map-live {
+    height: 14.375rem;
+    border: 1px solid #d5dfd3;
+    border-radius: 0.75rem;
+    overflow: hidden;
+}
+.map-live.map-tall { height: 20rem; }
+
 .map-box::before,                     /* horizontal road */
 .map-box::after {                     /* vertical road */
     content: "";
@@ -1135,6 +1144,8 @@ section>.section-label {
 
     .map-box { height: 26rem; }
     .map-tall { height: 34rem; }
+    .map-live { height: 26rem; }
+    .map-live.map-tall { height: 34rem; }
 
     /* Driver dashboard */
     .mini-stats { gap: 1.5rem; }
