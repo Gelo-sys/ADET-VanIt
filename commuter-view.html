@@ -89,7 +89,7 @@
                     <h2 class="section-label">Departed</h2>
                     <div class="van-list">
 
-                        <div class="van-row d-flex justify-content-between align-items-center" data-route="lipa">
+                        <div class="van-row d-flex justify-content-between align-items-center" data-route="lipa" data-plate="DEF 9012">
                             <div>
                                 <div class="van-plate">DEF 9012</div>
                                 <div class="text-muted-custom">Heading to Lipa</div>
@@ -97,7 +97,7 @@
                             <span class="pill pill-out">ETA: 12 mins</span>
                         </div>
 
-                        <div class="van-row d-flex justify-content-between align-items-center" data-route="san-pablo">
+                        <div class="van-row d-flex justify-content-between align-items-center" data-route="san-pablo" data-plate="GHI 3456">
                             <div>
                                 <div class="van-plate">GHI 3456</div>
                                 <div class="text-muted-custom">Heading to San Pablo</div>
@@ -131,6 +131,30 @@
             input.addEventListener('change', filterByRoute);
         });
         filterByRoute();
+    </script>
+    <script src="config.js"></script>
+    <script src="maps.js"></script>
+    <script>
+        // ETA of departed vans: driving time from the van's last shared location to the route
+        // destination (Google Routes API). A van with no live location keeps the sample ETA.
+        // The ETA is shown only after departure, as required.
+        (function () {
+            VanItMaps.load().then(function () {
+                update();
+                setInterval(update, 30000);
+            }).catch(function () { /* keep sample ETAs */ });
+
+            function update() {
+                var vans = VanItMaps.store.active();
+                document.querySelectorAll('.van-row[data-plate]').forEach(function (row) {
+                    var van = vans.filter(function (v) { return v.plate === row.dataset.plate; })[0];
+                    if (!van) return;
+                    VanItMaps.etaMinutes(van, row.dataset.route).then(function (min) {
+                        row.querySelector('.pill-out').textContent = 'ETA: ' + min + (min === 1 ? ' min' : ' mins');
+                    }).catch(function () { /* keep previous text */ });
+                });
+            }
+        })();
     </script>
 </body>
 </html>
